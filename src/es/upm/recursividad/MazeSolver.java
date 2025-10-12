@@ -82,14 +82,25 @@ public class MazeSolver {
 	}
 	
 	public static void main(String[] args) throws IOException{
-		Path filePath = Path.get(args[0]);
+		Path filePath = Paths.get(args[0]);
 		List<String> mazeList = Files.readAllLines(filePath);
 		String maze[] = mazeList.toArray(new String[0]);
-		//Encontramos camino de inicio y fin
+		// Encontramos camino de inicio y fin
 		Coordinate start = null, end = null;
-		for(int i = 0; i < maze.length; i++) {
+		for (int i = 0; i < maze.length ; i++) {
 			String string = maze[i];
-			int startX
+			int startX = string.indexOf("E");
+			int endX = string.indexOf("S");
+			if (startX != -1) {
+				start = new Coordinate(startX, i);
+			}
+			if (endX != -1) {
+				end = new Coordinate(endX, i);
+			}
 		}
+		// Creamos el resolvedor de laberintos
+		MazeSolver solver = new MazeSolver(maze, '#', start, end);
+		// Lo ejecutamos
+		System.out.println(solver.solve());
 	}
 }
